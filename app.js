@@ -89,8 +89,13 @@ async function fetchVideoFromUrl(url){
   const radio=document.querySelector(`input[name="platform"][value="${platform}"]`);if(radio)radio.checked=true;
   status.textContent="Data berhasil diambil dari sumber: "+(payload.source||d.source||"API terhubung")+". Periksa angka, lalu tekan Analisis video.";
   $("analysisForm").scrollIntoView({behavior:"smooth",block:"start"});
- }catch(err){status.textContent=err.message+" Anda masih bisa mengisi statistik secara manual. Untuk otomatisasi, hubungkan API/feed resmi yang diizinkan pada konfigurasi server BABEN.";}
- finally{btn.disabled=false;btn.textContent="Ambil data video"}
+ }catch(err){
+ products=[];
+  products="unavailable";
+  {status.textContent="sumber data aktual belum terhubung";
+notic.className="Data produk belum tersedia. Hubungkan API atau Feed resmi tiktok shop/shopee untuk menampilkan produk aktual.";
+  }
+   renderproducts();
 }
 $("videoUrlForm").addEventListener("submit",e=>{e.preventDefault();fetchVideoFromUrl($("autoVideoUrl").value.trim())});
 
@@ -160,7 +165,7 @@ const demoProducts = [
  {id:"demo-8",title:"Lip Tint Long Lasting",platform:"TikTok Shop",category:"Kecantikan",price:39000,sold30d:5900,growth7d:63,reviewCount:1700,rating:4.8,competition:88,source:"Simulasi BABEN"}
 ];
 let products = [];
-let productMode = "demo";
+let productMode = "belum tersedia";
 function productScore(p){
  const growth=Math.max(0,Math.min(100,(Number(p.growth7d)||0)/70*100));
  const sales=Math.max(0,Math.min(100,(Number(p.sold30d)||0)/7000*100));
