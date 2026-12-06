@@ -1,0 +1,10 @@
+name = "baben-api"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Add secrets through Cloudflare dashboard or `wrangler secret put`.
+# BABEN_PRODUCT_FEED_URL
+# BABEN_PRODUCT_FEED_TOKEN
+# BABEN_VIDEO_LOOKUP_URL
+# BABEN_VIDEO_LOOKUP_TOKEN
